@@ -59,8 +59,9 @@ jobs:
             log "menu bar: " & (title of menu bar item 1 of menu bar 1)
             click menu bar item 1 of menu bar 1
             delay 1
-            repeat with i in (name of every menu item of menu 1 of menu bar item 1 of menu bar 1)
-              if contents of i is not missing value then log "menu: " & i
+            set labels to name of every menu item of menu 1 of menu bar item 1 of menu bar 1
+            repeat with i in labels
+              if contents of i is not missing value then log "menu: " & (contents of i)
             end repeat
           end tell
           SCRIPT
@@ -68,6 +69,7 @@ jobs:
           cat menu.txt
           pgrep -lx TempMonitor
           grep -q "menu: Quit Temp Monitor" menu.txt
+          if grep -q "^CPU" report.txt; then grep -q "menu: CPU: " menu.txt; fi
       - name: Crash reports
         if: failure()
         run: cat ~/Library/Logs/DiagnosticReports/TempMonitor* 2>/dev/null | head -150
