@@ -50,22 +50,27 @@ jobs:
           sleep 12
           pgrep -lx TempMonitor
           screencapture -x menubar.png || true
-          osascript -e 'tell application "System Events" to tell process "TempMonitor"
+          osascript > menu.txt 2>&1 <<'SCRIPT' & sleep 7
+          tell application "System Events" to tell process "TempMonitor"
             set b to menu bar item 1 of menu bar 1
-            log "menu bar shows: " & (title of b)
+            log "menu bar: " & (title of b)
             click b
             delay 1
-            log (title of every menu item of menu 1 of b)
-          end tell' & sleep 6
+            repeat with i in (name of every menu item of menu 1 of b)
+              if contents of i is not missing value then log "menu: " & i
+            end repeat
+          end tell
+          SCRIPT
           screencapture -x menu.png || true
-          sleep 2
+          cat menu.txt
           pgrep -lx TempMonitor
+          grep -q "menu: Quit Temp Monitor" menu.txt
       - name: Crash reports
         if: failure()
         run: cat ~/Library/Logs/DiagnosticReports/TempMonitor* 2>/dev/null | head -150
       - uses: actions/upload-artifact@v7
         if: always()
-        with: {name: "${{ matrix.os }}", path: "*.png\nreport.txt"}
+        with: {name: "${{ matrix.os }}", path: "*.png\n*.txt"}
 
   windows:
     needs: build
@@ -118,6 +123,8 @@ jobs:
           $p = Start-Process "out/Temp Monitor.exe" -PassThru # no welcome message this time
           Start-Sleep 6
           Shot second-run.png
+          ./.github/read-tray.ps1
+          Shot menu.png
           if ($p.HasExited) { throw "it quit: exit code $($p.ExitCode)" }
       - uses: actions/upload-artifact@v7
         if: always()
