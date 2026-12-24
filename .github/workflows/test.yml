@@ -6,6 +6,9 @@ name: Test
 on: [push, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -29,7 +32,7 @@ jobs:
     needs: build
     strategy:
       fail-fast: false
-      matrix: {os: [macos-latest, macos-15-intel]}
+      matrix: {os: [macos-15, macos-15-intel]} # Apple silicon and Intel
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
@@ -52,11 +55,11 @@ jobs:
           screencapture -x menubar.png || true
           osascript > menu.txt 2>&1 <<'SCRIPT' & sleep 7
           tell application "System Events" to tell process "TempMonitor"
-            set b to menu bar item 1 of menu bar 1
-            log "menu bar: " & (title of b)
-            click b
+            -- Look it up by position each time: its title changes with the temperature.
+            log "menu bar: " & (title of menu bar item 1 of menu bar 1)
+            click menu bar item 1 of menu bar 1
             delay 1
-            repeat with i in (name of every menu item of menu 1 of b)
+            repeat with i in (name of every menu item of menu 1 of menu bar item 1 of menu bar 1)
               if contents of i is not missing value then log "menu: " & i
             end repeat
           end tell
