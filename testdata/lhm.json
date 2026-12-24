@@ -1,0 +1,16 @@
+{"Text":"Sensor","Children":[{"Text":"PC","Children":[
+ {"Text":"AMD Ryzen 7 7800X3D","HardwareId":"/amdcpu/0","Children":[
+  {"Text":"Temperatures","Children":[
+   {"Text":"Core (Tctl/Tdie)","SensorId":"/amdcpu/0/temperature/2","Type":"Temperature","Value":"62,5 °C","RawValue":62.5,"Children":[]},
+   {"Text":"CCD1 (Tdie)","SensorId":"/amdcpu/0/temperature/3","Type":"Temperature","Value":"66,0 °C","RawValue":66.0,"Children":[]}]},
+  {"Text":"Load","Children":[{"Text":"CPU Total","SensorId":"/amdcpu/0/load/0","Type":"Load","Value":"9 %","RawValue":9,"Children":[]}]}]},
+ {"Text":"NVIDIA GeForce RTX 4070","HardwareId":"/gpu-nvidia/0","Children":[
+  {"Text":"GPU Core","SensorId":"/gpu-nvidia/0/temperature/0","Type":"Temperature","Value":"113,0 °F","Children":[]},
+  {"Text":"GPU Hot Spot","SensorId":"/gpu-nvidia/0/temperature/2","Type":"Temperature","Value":"x","RawValue":57,"Children":[]}]},
+ {"Text":"Samsung SSD","HardwareId":"/nvme/0","Children":[
+  {"Text":"Composite","SensorId":"/nvme/0/temperature/0","Type":"Temperature","RawValue":41,"Value":"","Children":[]},
+  {"Text":"Critical Temperature","SensorId":"/nvme/0/temperature/9","Type":"Temperature","RawValue":85,"Value":"","Children":[]}]},
+ {"Text":"Intel","HardwareId":"/intelcpu/0","Children":[
+  {"Text":"Core #1 Distance to TjMax","SensorId":"/intelcpu/0/temperature/7","Type":"Temperature","RawValue":99,"Value":"","Children":[]}]},
+ {"Text":"Nuvoton","HardwareId":"/lpc/nct6799d/0","Children":[
+  {"Text":"Motherboard","SensorId":"/lpc/nct6799d/0/temperature/1","Type":"Temperature","RawValue":"NaN","Value":"-","Children":[]}]}]}]}
